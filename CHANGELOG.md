@@ -14,9 +14,8 @@ after-pull catch-up routine.
   the Arduino libraries to install.
 - Files: `memory/rory/research/cyd-build-plan.md`, `memory/rory/research/README.md`,
   `memory/rory/memory.md`
-- Notes for Luis: please check whether your board has one USB port or two (the
-  two-port version uses a different display driver), and read the "Still open"
-  list in `cyd-build-plan.md`.
+- Notes for Luis: read the "Still open" list in `cyd-build-plan.md`; the relay
+  (Macs or VPS) and palette size are joint decisions.
 - Update: Rory chose the companion-program approach using the undocumented
   usage endpoint, confirmed both boards are the two-port variant, IoT Wi-Fi,
   macOS, and a relay that can run on the Macs or a VPS. Plan updated to match.
