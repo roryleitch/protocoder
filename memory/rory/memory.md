@@ -18,10 +18,15 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Currently working on
 
-- Research into hardware modules and libraries (see `research/`), waiting on
-  Rory's and Luis's answers to the open questions before narrowing choices.
+- Research into hardware modules and libraries; current plan is
+  `research/cyd-build-plan.md`, with a few questions still open there.
 
 ## Decisions
 
+- 2026-12-17: Hardware is the two ESP32-2432S028 boards already owned, one per
+  person, each tracking its owner's usage. Desk gadget, 3D-printed cases.
+- 2026-12-17: Claude is used mainly in the desktop app. Data must travel over
+  HTTPS (or SSH) to any companion program. Toolchain: Arduino IDE + C++.
+- 2026-12-17: Art not started; wants plenty of detail (160x120 at 2x proposed).
 - 2026-12-17: Shared Claude context lives in this repo (per-person memory
   folders + `CHANGELOG.md`), because Luis and Rory use separate Claude accounts.

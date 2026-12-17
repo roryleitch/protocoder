@@ -6,6 +6,18 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-17 · Rory · Build plan for the ESP32-2432S028 boards
+- Rory decided: use the two ESP32-2432S028 boards we own, one per person, each
+  tracking its owner's usage; desk gadget; Arduino IDE + C++; HTTPS for data.
+  Added a build plan covering the board's limits, a 160x120 art canvas, a
+  companion program that polls usage and serves it to the board over HTTPS, and
+  the Arduino libraries to install.
+- Files: `memory/rory/research/cyd-build-plan.md`, `memory/rory/research/README.md`,
+  `memory/rory/memory.md`
+- Notes for Luis: please check whether your board has one USB port or two (the
+  two-port version uses a different display driver), and read the "Still open"
+  list in `cyd-build-plan.md`.
+
 ### 2026-12-17 · Rory · Research hardware modules and libraries
 - Researched how the 5-hour usage figure can be obtained (documented Claude Code
   status line `rate_limits.five_hour` vs the undocumented `/api/oauth/usage`),
