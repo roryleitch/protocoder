@@ -69,6 +69,15 @@ Memory budget for 160×120:
 - In the Arduino IDE, pick the partition scheme **"Huge APP (3MB No OTA)"** if
   the art grows large, or store art on the **microSD card**.
 
+**microSD for art (Rory's suggestion, recommended):** the CYD's SD slot sits on
+a different SPI bus from the display, so they don't contend. A 4 bpp 160×120
+frame (<10 KB) reads in a few ms; load a mood's frames into RAM when the mood
+changes. This makes storage effectively unlimited (256 colours becomes
+affordable) and lets art be updated by copying files, with no reflash, which
+suits the future customiser website. Keep one fallback face in flash for a
+missing/corrupt card. Use a FAT32 card (≤32 GB simplest). Library: `SD`
+(built in).
+
 **Palette size vs how much animation fits** (estimates; about 1.5 MB of the
 4 MB flash left after firmware):
 
@@ -154,6 +163,16 @@ sends only {five_hour, resets_at, seven_day}
 - **When the Mac is off or asleep**, the relay keeps the last value and the board
   counts down to `resets_at` itself.
 
+**VPS-only variant (Rory asked 2026-12-17):** the VPS could run the reader as
+well, so no Mac needs to be on. It must then have its **own** Claude login
+(install Claude Code on the VPS and sign in there), not a copy of the Mac's
+token: access tokens expire and are refreshed with a refresh token that may
+rotate, so two machines refreshing one login would likely log one out.
+`claude setup-token` doesn't help (its token lacks the scope the usage
+endpoint needs). Trade-off: always-on, but a token that can use the
+subscription sits on an internet-facing server. Suggested path: start with
+Mac reader + VPS relay, then trial VPS-only.
+
 **Still to check:** whether your IoT network allows outbound HTTPS to the
 internet (needed for the VPS) and whether it can reach your Macs.
 
@@ -187,6 +206,6 @@ C arrays in a `.h` file that the sketch includes. Details in
 ## Still open
 
 - Palette size (16 or up to 256 colours).
-- Relay on the Macs or on a VPS, and whether the IoT network allows outbound
+- Relay on the Macs or on a VPS, or VPS-only, and whether the IoT network allows outbound
   HTTPS / can reach the Macs.
 - Confirm the display driver (ST7789 expected) on the first test sketch.
