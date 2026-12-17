@@ -17,6 +17,9 @@ after-pull catch-up routine.
 - Notes for Luis: please check whether your board has one USB port or two (the
   two-port version uses a different display driver), and read the "Still open"
   list in `cyd-build-plan.md`.
+- Update: Rory chose the companion-program approach using the undocumented
+  usage endpoint, confirmed both boards are the two-port variant, IoT Wi-Fi,
+  macOS, and a relay that can run on the Macs or a VPS. Plan updated to match.
 
 ### 2026-12-17 · Rory · Research hardware modules and libraries
 - Researched how the 5-hour usage figure can be obtained (documented Claude Code

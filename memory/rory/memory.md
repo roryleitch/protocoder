@@ -27,6 +27,9 @@ rather than appending duplicates. Shared project facts belong in
   person, each tracking its owner's usage. Desk gadget, 3D-printed cases.
 - 2026-12-17: Claude is used mainly in the desktop app. Data must travel over
   HTTPS (or SSH) to any companion program. Toolchain: Arduino IDE + C++.
+- 2026-12-17: Use the undocumented /api/oauth/usage endpoint via a companion
+  program on each Mac. Both boards are the two-port (USB-C + micro-USB) variant.
+  Boards on IoT Wi-Fi; relay may run on the Macs or a VPS. Both use macOS.
 - 2026-12-17: Art not started; wants plenty of detail (160x120 at 2x proposed).
 - 2026-12-17: Shared Claude context lives in this repo (per-person memory
   folders + `CHANGELOG.md`), because Luis and Rory use separate Claude accounts.

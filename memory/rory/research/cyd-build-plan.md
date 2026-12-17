@@ -18,6 +18,12 @@ there and in the other research files still apply._
 5. Toolchain: **Arduino IDE with C++**.
 6. No parts budget needed beyond what's owned.
 7. Art canvas: not started; wants **plenty of detail**.
+8. Usage source: use the **undocumented `/api/oauth/usage` endpoint via a
+   companion program** on each person's computer (token stays on the computer).
+9. Both boards are the **two-port (USB-C + micro-USB)** variant.
+10. Boards go on an **IoT Wi-Fi network**; the server part should be able to run
+    either on our own computers or on a **VPS**.
+11. Both computers run **macOS**.
 
 ## The board
 
@@ -33,11 +39,12 @@ there and in the other research files still apply._
 ([Random Nerd Tutorials](https://randomnerdtutorials.com/cheap-yellow-display-esp32-2432s028R/),
 [witnessmenow/ESP32-Cheap-Yellow-Display](https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display))
 
-**Check which variant you each have.** There are newer boards sold under the
-same name with two USB ports (micro-USB + USB-C) that use an **ST7789** driver
-and need colour inversion turned on. Both work, but the display config differs.
-If Rory and Luis have different variants, the firmware needs a compile-time
-switch for it.
+**Variant:** both boards have two USB ports (micro-USB + USB-C). Community
+reports say this variant usually has an **ST7789** driver and needs colour
+inversion turned on, rather than the original ILI9341. We'll confirm on the
+first test sketch (wrong driver shows a white or garbled screen; missing
+inversion shows negative colours). Since both boards match, one display
+config serves both.
 
 ## Art canvas: 160×120 at 2× scale
 
@@ -62,8 +69,20 @@ Memory budget for 160×120:
 - In the Arduino IDE, pick the partition scheme **"Huge APP (3MB No OTA)"** if
   the art grows large, or store art on the **microSD card**.
 
-**Question for you:** how many colours do you want in the palette? 16 is the
-classic pixel-art limit and halves storage; up to 256 gives more freedom.
+**Palette size vs how much animation fits** (estimates; about 1.5 MB of the
+4 MB flash left after firmware):
+
+| 160×120 frames | 16 colours (4 bpp) | 256 colours (8 bpp) |
+|---|---|---|
+| One full frame | 9.6 KB | 19.2 KB |
+| Full frames, uncompressed | ~160 | ~80 |
+| Full frames, RLE (pixel art often 3–5× smaller) | ~500–800 | ~250–400 |
+
+The palette is a choice of colours *from* the screen's 65,536, and palettes
+can be swapped per mood (calm blue, stressed red) at no storage cost.
+Suggestion: 16 colours plus a palette per mood. Animating only parts, or
+using the microSD card, removes the limit almost entirely. (Palette size not
+yet decided.)
 
 ## How usage data reaches the board
 
@@ -96,8 +115,7 @@ ESP32-2432S028  ── HTTPS GET every ~30 s on your Wi-Fi ───────
 ```
 
 - **Companion** (Python or Node, one small file): reads the current token from
-  Claude Code's credential store (macOS Keychain item `Claude Code-credentials`,
-  or `~/.claude/.credentials.json` on Linux; Windows still to check), polls the usage endpoint,
+  Claude Code's credential store (macOS Keychain item `Claude Code-credentials`), polls the usage endpoint,
   and serves the result on a local HTTPS port with a self-signed certificate. It
   never sends the token to the board. Claude Code needs to be installed and
   signed in once on that computer so a token exists.
@@ -111,14 +129,33 @@ ESP32-2432S028  ── HTTPS GET every ~30 s on your Wi-Fi ───────
   down to `resets_at` itself, and drops to 0 % (or a "sleeping" face) once the
   window has passed.
 
-### Network check
+### Network: IoT Wi-Fi and the VPS option
 
-This only works if the board and the computer are on the **same network** and
-it lets devices talk to each other. Home Wi-Fi is fine. University eduroam needs
-WPA2-Enterprise logins on the ESP32 and usually blocks device-to-device traffic.
-If the boards will live somewhere like that, we'd need a small relay on the
-internet (e.g. a free-tier serverless function) that the companion pushes to and
-the board polls, both over HTTPS.
+IoT Wi-Fi networks are normally isolated from the main network, so the board
+probably can't reach the Mac directly. The design therefore splits the
+companion into two roles that can run in either place:
+
+```
+Mac (always)                         Server (on the Mac, or on a VPS)          Board (IoT Wi-Fi)
+reader: token from Keychain  ─HTTPS─▶ relay: stores latest % per person  ◀─HTTPS─ polls every ~30 s
+polls /api/oauth/usage every 3–5 min   serves GET /usage/rory, /usage/luis          shows its owner's mood
+sends only {five_hour, resets_at, seven_day}
+```
+
+- **Reader** always runs on each Mac (as a `launchd` login agent), because
+  the token lives in the macOS Keychain and Claude Code keeps it fresh there.
+- **Relay** is a tiny HTTPS service. On a VPS it needs a domain name and a real
+  certificate (e.g. Let's Encrypt via Caddy), and the board trusts it like any
+  website. Run on the Mac instead, it only works if the IoT network can reach the
+  Mac; then use a self-signed certificate that the board pins.
+- Each writer and each board gets its **own secret API key**, so Rory's board can
+  only read Rory's usage and nobody else can post fake numbers. The relay never
+  sees a Claude token.
+- **When the Mac is off or asleep**, the relay keeps the last value and the board
+  counts down to `resets_at` itself.
+
+**Still to check:** whether your IoT network allows outbound HTTPS to the
+internet (needed for the VPS) and whether it can reach your Macs.
 
 ## Libraries (Arduino IDE)
 
@@ -149,9 +186,7 @@ C arrays in a `.h` file that the sketch includes. Details in
 
 ## Still open
 
-- OK to rely on the undocumented usage endpoint? (asked on 2026-12-17)
-- Which board variant each of you has (one or two USB ports).
-- Will the boards sit on home Wi-Fi with your computers, or elsewhere?
-- What OS each of you runs (decides how the companion reads the token and runs
-  at login).
 - Palette size (16 or up to 256 colours).
+- Relay on the Macs or on a VPS, and whether the IoT network allows outbound
+  HTTPS / can reach the Macs.
+- Confirm the display driver (ST7789 expected) on the first test sketch.
