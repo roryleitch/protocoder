@@ -6,6 +6,19 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-17 · Rory · Research hardware modules and libraries
+- Researched how the 5-hour usage figure can be obtained (documented Claude Code
+  status line `rate_limits.five_hour` vs the undocumented `/api/oauth/usage`),
+  ESP32 boards/displays/power, firmware frameworks, graphics libraries and an
+  Aseprite export pipeline. Nothing decided yet; open questions are listed in the PR.
+- Files: `memory/rory/research/claude-usage-data.md`,
+  `memory/rory/research/esp32-boards-and-displays.md`,
+  `memory/rory/research/firmware-libraries-and-art-pipeline.md`,
+  `memory/rory/research/README.md`, `memory/rory/memory.md`
+- Notes for Luis: these notes are useful to both of you, especially
+  `claude-usage-data.md`. Each of you has your own 5-hour limit, so you'll need
+  to agree whose usage the protogen shows (one device each, or one shared).
+
 ### 2026-12-17 · Luis · Fill in Luis's index row and first sync
 - Filled in Luis's git user names and GitHub login (`luish-uk`) in the index,
   and added a note on matching people by GitHub login in cloud sessions, where

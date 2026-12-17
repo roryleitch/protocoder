@@ -13,10 +13,13 @@ rather than appending duplicates. Shared project facts belong in
 
 - Wants confident, in-depth answers on technical questions, and clarifying
   questions whenever something is unclear.
+- Never assume their preferences (board, display, framework, budget, power,
+  data source): lay out options and ask.
 
 ## Currently working on
 
-- Setting up the project structure (memory folders, changelog).
+- Research into hardware modules and libraries (see `research/`), waiting on
+  Rory's and Luis's answers to the open questions before narrowing choices.
 
 ## Decisions
 
