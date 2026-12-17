@@ -30,6 +30,8 @@ rather than appending duplicates. Shared project facts belong in
 - 2026-12-17: Use the undocumented /api/oauth/usage endpoint via a companion
   program on each Mac. Both boards are the two-port (USB-C + micro-USB) variant.
   Boards on IoT Wi-Fi; relay may run on the Macs or a VPS. Both use macOS.
+- 2026-12-17: 256-colour palette, art on microSD. Relay on Rory's existing VPS;
+  reader stays on each Mac. IoT Wi-Fi allows outbound HTTPS.
 - 2026-12-17: Art not started; wants plenty of detail (160x120 at 2x proposed).
 - 2026-12-17: Shared Claude context lives in this repo (per-person memory
   folders + `CHANGELOG.md`), because Luis and Rory use separate Claude accounts.

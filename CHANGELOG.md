@@ -14,13 +14,15 @@ after-pull catch-up routine.
   the Arduino libraries to install.
 - Files: `memory/rory/research/cyd-build-plan.md`, `memory/rory/research/README.md`,
   `memory/rory/memory.md`
-- Notes for Luis: read the "Still open" list in `cyd-build-plan.md`; the relay
-  (Macs or VPS) and palette size are joint decisions.
+- Notes for Luis: the decisions so far are listed at the top of
+  `cyd-build-plan.md`; shout if you disagree with any of them.
 - Update: Rory chose the companion-program approach using the undocumented
   usage endpoint, confirmed both boards are the two-port variant, IoT Wi-Fi,
   macOS, and a relay that can run on the Macs or a VPS. Plan updated to match.
 - Update: added microSD art storage (recommended) and a VPS-only option (needs
   its own Claude login on the VPS) to the plan.
+- Update: decided 256 colours on microSD, and the relay on Rory's existing VPS
+  with the reader on each Mac.
 
 ### 2026-12-17 · Rory · Research hardware modules and libraries
 - Researched how the 5-hour usage figure can be obtained (documented Claude Code

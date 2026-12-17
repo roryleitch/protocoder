@@ -24,6 +24,10 @@ there and in the other research files still apply._
 10. Boards go on an **IoT Wi-Fi network**; the server part should be able to run
     either on our own computers or on a **VPS**.
 11. Both computers run **macOS**.
+12. Art: **256-colour palette, stored on the microSD card**.
+13. Relay: on **Rory's existing VPS** (already used as a network relay). The
+    reader stays on each Mac, so no Claude token goes to the VPS.
+14. IoT Wi-Fi allows outbound HTTPS (Rory's phone browsed HTTPS sites on it).
 
 ## The board
 
@@ -90,8 +94,7 @@ missing/corrupt card. Use a FAT32 card (≤32 GB simplest). Library: `SD`
 The palette is a choice of colours *from* the screen's 65,536, and palettes
 can be swapped per mood (calm blue, stressed red) at no storage cost.
 Suggestion: 16 colours plus a palette per mood. Animating only parts, or
-using the microSD card, removes the limit almost entirely. (Palette size not
-yet decided.)
+using the microSD card, removes the limit almost entirely. (Decided: 256 colours on the microSD card.)
 
 ## How usage data reaches the board
 
@@ -205,7 +208,6 @@ C arrays in a `.h` file that the sketch includes. Details in
 
 ## Still open
 
-- Palette size (16 or up to 256 colours).
-- Relay on the Macs or on a VPS, or VPS-only, and whether the IoT network allows outbound
-  HTTPS / can reach the Macs.
 - Confirm the display driver (ST7789 expected) on the first test sketch.
+- Next (design, not research): mood list and thresholds, relay API, first
+  "hello screen" sketch.
