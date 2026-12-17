@@ -19,6 +19,8 @@ after-pull catch-up routine.
 - Update: Rory chose the companion-program approach using the undocumented
   usage endpoint, confirmed both boards are the two-port variant, IoT Wi-Fi,
   macOS, and a relay that can run on the Macs or a VPS. Plan updated to match.
+- Update: added microSD art storage (recommended) and a VPS-only option (needs
+  its own Claude login on the VPS) to the plan.
 
 ### 2026-12-17 · Rory · Research hardware modules and libraries
 - Researched how the 5-hour usage figure can be obtained (documented Claude Code
