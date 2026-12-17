@@ -6,7 +6,7 @@ rather than appending duplicates. Shared project facts belong in
 
 ## About Luis
 
--
+- GitHub login: `luish-uk`. Collaborates with Rory Leitch, who owns the repo.
 
 ## Preferences
 
@@ -14,7 +14,7 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Currently working on
 
--
+- Getting set up in the repo (first session 2026-12-17).
 
 ## Decisions
 

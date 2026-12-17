@@ -8,10 +8,11 @@ the full convention.
 | Person | Git user name(s) | GitHub login | Folder |
 |--------|------------------|--------------|--------|
 | Rory Leitch | `Rory Leitch`, `roryleitch` | `roryleitch` | [`memory/rory/`](rory/) |
-| Luis | _to fill in_ | _to fill in_ | [`memory/luis/`](luis/) |
+| Luis | `Luis`, `luish-uk` | `luish-uk` | [`memory/luis/`](luis/) |
 
-Luis: on your first session, have your Claude fill in your git user name and
-GitHub login above (run `git config user.name`), and log it in the changelog.
+In Claude Code cloud sessions the git identity is `Claude <noreply@anthropic.com>`,
+which matches nobody. There, match the GitHub login of the person the session
+says it is working for against the GitHub login column instead.
 
 If your git user name isn't in the table, add it to your own row rather than
 creating a new folder.
