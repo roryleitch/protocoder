@@ -16,10 +16,10 @@ after-pull catch-up routine.
   160×120 / 256-colour plan. Each frame is 112 KB, so animation frames will
   need the microSD card rather than flash.
 - Files: `firmware/`, `memory/luis/guides/first-image-on-cyd.md`, `memory/luis/memory.md`, `CLAUDE.md` (layout)
-- Notes for Rory: not yet tested on hardware. Your build plan still says
+- Tested on Luis's board: colours and image correct with the default
+  settings (ST7789, no inversion, no red/blue swap).
+- Notes for Rory: your board should need the same settings. Your build plan still says
   160×120 / 256 colours; please update it to 240×240 / 65K colours if you agree.
-  When either of us confirms which colour switches work, commit them in
-  `firmware/protocoder/display_config.h`.
 - From here on Luis writes the firmware themself, with Claude guiding and
   reviewing (noted in `memory/luis/memory.md`).
 

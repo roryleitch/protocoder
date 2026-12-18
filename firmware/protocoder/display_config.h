@@ -4,6 +4,9 @@
 // of the original ILI9341. Community configs disagree on colour inversion and
 // red/blue order, so both are switches below. The sketch shows a colour test
 // at boot: if the "RED" bar isn't red, flip the switches and upload again.
+//
+// Confirmed on Luis's board (2026-12-18): ST7789 with both switches false
+// (the defaults below) gives correct colours.
 #pragma once
 
 #define LGFX_USE_V1
