@@ -10,12 +10,19 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Preferences
 
--
+- Learning mode (2026-12-18): Luis writes the main project code themself.
+  Claude explains, hints, sets small tasks and reviews; it doesn't write the
+  firmware unless asked. Helper tools (like the PNG converter) are fine.
 
 ## Currently working on
 
-- Getting set up in the repo (first session 2026-12-17).
+- Firmware: getting the first image on Luis's CYD (2026-12-18). Sketch in
+  `firmware/protocoder/`; display colour settings not yet confirmed on hardware.
 
 ## Decisions
 
--
+- Follows Rory's build plan (`memory/rory/research/cyd-build-plan.md`): Luis's
+  board shows Luis's own usage. Display library: LovyanGFX.
+- Art: 240×240, full 16-bit colour (65K), centred on the 320×240 screen
+  (Luis, 2026-12-18). Replaces the plan's 160×120 / 256 colours.
+- First milestone: one simple static image on screen before anything fancier.
