@@ -6,6 +6,12 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-17 · Luis · Catch up on Rory's build plan
+- Read Rory's research, build plan and sticker images; recorded the sync in `sync.md`.
+- Files: `memory/luis/sync.md`, `CHANGELOG.md`
+- Notes for Rory: the `images/JFshit/` sticker commit has no changelog entry;
+  worth adding a line saying what they're for.
+
 ### 2026-12-17 · Rory · Build plan for the ESP32-2432S028 boards
 - Rory decided: use the two ESP32-2432S028 boards we own, one per person, each
   tracking its owner's usage; desk gadget; Arduino IDE + C++; HTTPS for data.
