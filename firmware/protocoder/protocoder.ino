@@ -7,7 +7,10 @@
 // To show your own picture, regenerate image.c/image.h with firmware/tools/convert_image.py.
 
 #include "display_config.h"
-#include "image.h"
+
+#include "src/images/jfshit_001.h"
+#include "src/images/jfshit_002.h"
+#include "src/images/jfshit_003.h"
 
 #define SHOW_COLOUR_TEST 1   // set to 0 once the colours are right
 
@@ -46,11 +49,27 @@ void setup() {
   lcd.fillScreen(TFT_BLACK);
   // image.c stores plain RGB565 pixels; tell LovyanGFX not to expect swapped bytes.
   lcd.setSwapBytes(true);
-  int x = (lcd.width() - image_width) / 2;    // centre it: 40 px border left and right
-  int y = (lcd.height() - image_height) / 2;
-  lcd.pushImage(x, y, image_width, image_height, image_pixels);
+}
+
+void showImage(int image) {
+  lcd.fillScreen(TFT_BLACK);
+  delay(1000);
+  struct Sticker { const uint16_t width, height; const uint16_t* pixels; };
+  const Sticker stickers[] = {
+    {jfshit_001_width, jfshit_001_height, jfshit_001_pixels},
+    {jfshit_002_width, jfshit_002_height, jfshit_002_pixels},
+    {jfshit_003_width, jfshit_003_height, jfshit_003_pixels}
+  };
+  int x = (lcd.width() - stickers[image].width) / 2;
+  int y = (lcd.height() - stickers[image].height) / 2;
+  lcd.pushImage(x, y, stickers[image].width, stickers[image].height, stickers[image].pixels);
+
   Serial.println("Protocoder: image drawn");
+  delay(1000);
 }
 
 void loop() {
+  for (int i = 0; i < 3; i++) {
+    showImage(i);
+  }
 }
