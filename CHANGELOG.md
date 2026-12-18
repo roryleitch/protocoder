@@ -20,6 +20,8 @@ after-pull catch-up routine.
   160×120 / 256 colours; please update it to 240×240 / 65K colours if you agree.
   When either of us confirms which colour switches work, commit them in
   `firmware/protocoder/display_config.h`.
+- From here on Luis writes the firmware themself, with Claude guiding and
+  reviewing (noted in `memory/luis/memory.md`).
 
 ### 2026-12-17 · Rory · Build plan for the ESP32-2432S028 boards
 - Rory decided: use the two ESP32-2432S028 boards we own, one per person, each

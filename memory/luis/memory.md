@@ -10,7 +10,9 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Preferences
 
--
+- Learning mode (2026-12-18): Luis writes the main project code themself.
+  Claude explains, hints, sets small tasks and reviews; it doesn't write the
+  firmware unless asked. Helper tools (like the PNG converter) are fine.
 
 ## Currently working on
 
