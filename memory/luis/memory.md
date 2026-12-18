@@ -14,10 +14,13 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Currently working on
 
-- Firmware: getting the first image on his CYD (2026-12-18). Sketch in
+- Firmware: getting the first image on Luis's CYD (2026-12-18). Sketch in
   `firmware/protocoder/`; display colour settings not yet confirmed on hardware.
 
 ## Decisions
 
-- Follows Rory's build plan (`memory/rory/research/cyd-build-plan.md`): his
-  board shows his own usage. Display library: LovyanGFX.
+- Follows Rory's build plan (`memory/rory/research/cyd-build-plan.md`): Luis's
+  board shows Luis's own usage. Display library: LovyanGFX.
+- Art: 240×240, full 16-bit colour (65K), centred on the 320×240 screen
+  (Luis, 2026-12-18). Replaces the plan's 160×120 / 256 colours.
+- First milestone: one simple static image on screen before anything fancier.

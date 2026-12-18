@@ -6,16 +6,20 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
-### 2026-12-18 · Luis · First sketch: colour test and image on the CYD
-- Added the first Arduino sketch. It shows a labelled colour test, then draws a
-  160×120 indexed image scaled 2× to fill the screen, in strips (10 KB RAM).
-  LovyanGFX config for the two-USB board (ST7789) with switches for inversion,
-  red/blue order and ILI9341 fallback. Added a PNG→header converter for
-  Aseprite exports and a placeholder face.
-- Files: `firmware/`, `memory/luis/guides/first-image-on-cyd.md`, `CLAUDE.md` (layout)
-- Notes for Rory: not yet tested on hardware. When either of us confirms which
-  colour switches work, commit them in `firmware/protocoder/display_config.h`.
-  Setup steps are in Luis's guide and `firmware/README.md`.
+### 2026-12-18 · Luis · First sketch: show one image on the CYD
+- Added the first Arduino sketch: a labelled colour test, then one 240×240
+  full-colour image centred on the screen. LovyanGFX config for the two-USB
+  board (ST7789) with switches for inversion, red/blue order and an ILI9341
+  fallback. Added a tool that turns any PNG (e.g. 512×512) into the sketch's
+  `image.h`, resized to 240×240 RGB565, and a placeholder face.
+- Luis decided: **art is 240×240 with full 16-bit colour (65K)**, replacing the
+  160×120 / 256-colour plan. Each frame is 112 KB, so animation frames will
+  need the microSD card rather than flash.
+- Files: `firmware/`, `memory/luis/guides/first-image-on-cyd.md`, `memory/luis/memory.md`, `CLAUDE.md` (layout)
+- Notes for Rory: not yet tested on hardware. Your build plan still says
+  160×120 / 256 colours; please update it to 240×240 / 65K colours if you agree.
+  When either of us confirms which colour switches work, commit them in
+  `firmware/protocoder/display_config.h`.
 
 ### 2026-12-17 · Rory · Build plan for the ESP32-2432S028 boards
 - Rory decided: use the two ESP32-2432S028 boards we own, one per person, each

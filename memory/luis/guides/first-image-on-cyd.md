@@ -2,8 +2,9 @@
 
 _Written 2026-12-18 for Luis. Board: ESP32-2432S028, two-USB variant. Computer: macOS._
 
-The sketch is `firmware/protocoder/`. It shows a colour test for 4 seconds,
-then a placeholder protogen face (160×120 art, drawn at 2× to fill 320×240).
+The sketch is `firmware/protocoder/`. It shows a colour test for 3 seconds,
+then one 240×240 full-colour image (a placeholder protogen face) in the middle
+of the 320×240 screen.
 
 ## 1. Install the tools (once)
 
@@ -42,13 +43,18 @@ worked, since Rory's board is the same variant.
 Also fill in the esp32 core and LovyanGFX versions you used in
 `firmware/LIBRARIES.md`.
 
-## 5. Draw your own image
+## 5. Show your own image (e.g. a 512×512 PNG)
 
-See "Swapping in your own image" in `firmware/README.md`: export a 160×120
-indexed PNG from Aseprite, run `firmware/tools/png_to_header.py`, change the
-`#include` in the sketch, upload.
+You don't need to compress or shrink it first. On your Mac, in the repo folder:
+
+```bash
+python3 -m pip install pillow
+python3 firmware/tools/png_to_header.py ~/Downloads/my_image.png firmware/protocoder/image.h
+```
+
+It resizes to fit 240×240 and writes `image.h` (112 KB). Add `--pixel-art`
+if it's pixel art, so edges stay sharp. Then upload again in the Arduino IDE.
 
 ## What's next
 
-Animating parts of the face (eyes, mouth) on top of a static head, then
-loading art from the microSD card. See `memory/rory/research/cyd-build-plan.md`.
+Loading 240×240 frames from the microSD card and animating them. See `memory/rory/research/cyd-build-plan.md`.
