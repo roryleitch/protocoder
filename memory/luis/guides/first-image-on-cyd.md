@@ -43,16 +43,17 @@ worked, since Rory's board is the same variant.
 Also fill in the esp32 core and LovyanGFX versions you used in
 `firmware/LIBRARIES.md`.
 
-## 5. Show your own image (e.g. a 512×512 PNG)
+## 5. Show your own image (e.g. a 512×512 .webp or .png)
 
 You don't need to compress or shrink it first. On your Mac, in the repo folder:
 
 ```bash
 python3 -m pip install pillow
-python3 firmware/tools/png_to_header.py ~/Downloads/my_image.png firmware/protocoder/image.h
+python3 firmware/tools/convert_image.py ~/Downloads/my_image.webp -o firmware/protocoder --name image
 ```
 
-It resizes to fit 240×240 and writes `image.h` (112 KB). Add `--pixel-art`
+It resizes to fit 240×240 and writes `image.c` and `image.h` (112 KB). To
+convert a whole folder of images, see `firmware/README.md`. Add `--pixel-art`
 if it's pixel art, so edges stay sharp. Then upload again in the Arduino IDE.
 
 ## What's next

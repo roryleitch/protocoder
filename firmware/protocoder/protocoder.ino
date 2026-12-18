@@ -4,7 +4,7 @@
 // 240x240 full-colour image in the middle of the 320x240 screen.
 //
 // Board: "ESP32 Dev Module". Library: LovyanGFX. Setup steps: firmware/README.md
-// To show your own picture, make a new image.h with firmware/tools/png_to_header.py.
+// To show your own picture, regenerate image.c/image.h with firmware/tools/convert_image.py.
 
 #include "display_config.h"
 #include "image.h"
@@ -44,7 +44,7 @@ void setup() {
 #endif
 
   lcd.fillScreen(TFT_BLACK);
-  // image.h stores plain RGB565 pixels; tell LovyanGFX not to expect swapped bytes.
+  // image.c stores plain RGB565 pixels; tell LovyanGFX not to expect swapped bytes.
   lcd.setSwapBytes(true);
   int x = (lcd.width() - image_width) / 2;    // centre it: 40 px border left and right
   int y = (lcd.height() - image_height) / 2;

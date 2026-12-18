@@ -6,6 +6,15 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-18 · Luis · Image converter: .webp in, .c/.h out
+- Replaced `png_to_header.py` with `convert_image.py`: reads .webp/.png/.jpg/.gif,
+  converts single files or whole folders, and writes a `.c` (pixel data) plus a
+  `.h` (extern declarations) per image. The placeholder is now `image.c`/`image.h`;
+  the sketch didn't need changing.
+- Files: `firmware/tools/convert_image.py`, `firmware/protocoder/image.c`,
+  `firmware/protocoder/image.h`, `firmware/README.md`, `memory/luis/guides/first-image-on-cyd.md`, `CLAUDE.md`
+- Notes for Rory: each image is ~112 KB of flash; around 9–10 fit by default.
+
 ### 2026-12-18 · Luis · First sketch: show one image on the CYD
 - Added the first Arduino sketch: a labelled colour test, then one 240×240
   full-colour image centred on the screen. LovyanGFX config for the two-USB
