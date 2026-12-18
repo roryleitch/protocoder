@@ -14,8 +14,10 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Currently working on
 
-- Getting set up in the repo (first session 2026-12-17).
+- Firmware: getting the first image on his CYD (2026-12-18). Sketch in
+  `firmware/protocoder/`; display colour settings not yet confirmed on hardware.
 
 ## Decisions
 
--
+- Follows Rory's build plan (`memory/rory/research/cyd-build-plan.md`): his
+  board shows his own usage. Display library: LovyanGFX.
