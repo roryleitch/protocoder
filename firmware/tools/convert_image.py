@@ -129,11 +129,15 @@ def main():
         print(f"{path.name} -> {name}.c / {name}.h  ({w}x{h})")
 
     print(f"Done: {len(files)} image(s), about {total // 1024} KB of flash in total.")
-    if total > 1_000_000:
+    if total > 2_800_000:
+        print("WARNING: that's more than the board's whole 4 MB flash can hold (about 25 images "
+              "fit at most). The sketch won't build with all of these in it: keep only the images "
+              "you need in the sketch folder, and convert the rest into a folder outside it. "
+              "Lots of images will eventually go on the microSD card instead.")
+    elif total > 1_000_000:
         print("That's more than the default app space (~1.2 MB) can hold alongside the code. In the "
               "Arduino IDE pick Tools > Partition Scheme > 'Huge APP (3MB No OTA)', or keep only the "
               "images you need in the sketch folder.")
-
 
 if __name__ == "__main__":
     main()
