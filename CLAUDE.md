@@ -81,6 +81,8 @@ memory/
   INDEX.md         who is who, and where each person's folder is
   rory/            Rory's Claude memory, guides and research
   luis/            Luis's Claude memory, guides and research
+firmware/          Arduino sketch, art PNGs and the image->.c converter (see firmware/README.md)
+images/            images added by hand (Claude doesn't look in here)
 ```
 
 Firmware, art and website folders will be added as the project grows; add
