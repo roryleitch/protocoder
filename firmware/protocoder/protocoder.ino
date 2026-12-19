@@ -7,7 +7,20 @@
 // To show your own picture, regenerate image.c/image.h with firmware/tools/convert_image.py.
 
 #include "display_config.h"
-#include "image.h"
+
+#include "src/images/aaa.h"
+#include "src/images/beg_chibi.h"
+#include "src/images/blep.h"
+#include "src/images/bonk.h"
+#include "src/images/boop.h"
+#include "src/images/contemplate.h"
+#include "src/images/cry_body.h"
+#include "src/images/flop.h"
+#include "src/images/lonely_again.h"
+#include "src/images/math.h"
+#include "src/images/procastinating.h"
+#include "src/images/sad.h"
+#include "src/images/sleep.h"
 
 #define SHOW_COLOUR_TEST 1   // set to 0 once the colours are right
 
@@ -46,11 +59,37 @@ void setup() {
   lcd.fillScreen(TFT_BLACK);
   // image.c stores plain RGB565 pixels; tell LovyanGFX not to expect swapped bytes.
   lcd.setSwapBytes(true);
-  int x = (lcd.width() - image_width) / 2;    // centre it: 40 px border left and right
-  int y = (lcd.height() - image_height) / 2;
-  lcd.pushImage(x, y, image_width, image_height, image_pixels);
+}
+
+void showImage(int image) {
+  lcd.fillScreen(TFT_BLACK);
+  delay(10);
+  struct Sticker { const uint16_t width, height; const uint16_t* pixels; };
+  const Sticker stickers[] = {
+    {aaa_width, aaa_height, aaa_pixels},
+    {beg_chibi_width, beg_chibi_height, beg_chibi_pixels},
+    {blep_width, blep_height, blep_pixels},
+    {bonk_width, bonk_height, bonk_pixels},
+    {boop_width, boop_height, boop_pixels},
+    {contemplate_width, contemplate_height, contemplate_pixels},
+    {cry_body_width, cry_body_height, cry_body_pixels},
+    {flop_width, flop_height, flop_pixels},
+    {lonely_again_width, lonely_again_height, lonely_again_pixels},
+    {math_width, math_height, math_pixels},
+    {procastinating_width, procastinating_height, procastinating_pixels},
+    {sad_width, sad_height, sad_pixels},
+    {sleep_width, sleep_height, sleep_pixels}
+  };
+  int x = (lcd.width() - stickers[image].width) / 2;
+  int y = (lcd.height() - stickers[image].height) / 2;
+  lcd.pushImage(x, y, stickers[image].width, stickers[image].height, stickers[image].pixels);
+
   Serial.println("Protocoder: image drawn");
+  delay(60000);
 }
 
 void loop() {
+  for (int i = 0; i < 13; i++) {
+    showImage(i);
+  }
 }
