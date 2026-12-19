@@ -1,0 +1,12 @@
+[tools]
+python = "3.15"
+uv = "latest"
+
+[settings.python]
+uv_venv_auto = "source"
+
+[tasks.test]
+run = "uv run pytest"
+
+[tasks.dev]
+run = "uv run fastapi dev relay/main.py"

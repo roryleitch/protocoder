@@ -1,0 +1,17 @@
+[tools]
+python = "3.15"
+uv = "latest"
+
+[settings.python]
+uv_venv_auto = "source"
+
+[tasks.test]
+run = "uv run pytest"
+
+[tasks.reader]
+description = "Run the reader (polls every 5 minutes; Ctrl-C to stop)"
+run = "uv run python -m reader"
+
+[tasks.once]
+description = "Run one reader round and exit"
+run = "uv run python -m reader --once"
