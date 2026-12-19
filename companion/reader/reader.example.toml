@@ -1,0 +1,6 @@
+# Copy to ~/.config/protocoder/reader.toml (chmod 600) and fill in.
+# Without that file the reader only prints; with it, it also posts to the relay.
+relay_url = "https://protocoder.stellardragon.net"
+person = "rory"
+writer_key = "paste-your-writer-key-here"
+poll_seconds = 300

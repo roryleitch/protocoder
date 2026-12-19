@@ -22,10 +22,10 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Currently working on
 
-- The usage API in Python (`companion/`), following
-  `guides/usage-api-plan.md`. Done: Phase 0 setup, Phase 1 (endpoint checked),
-  the reader (`companion/reader/`, written by Claude at Rory's request, 34 tests).
-  Next: the relay (Phase 3 `API.md` for Luis, then Phase 4).
+- The usage API in Python (`companion/`). Done: reader and relay (both tested,
+  end-to-end check on Rory's Mac passed), `API.md`, deploy files.
+  Next: Rory deploys the relay personally with `guides/deploy-relay-miniserver.md`
+  (no SSH access for Claude; Rory does the commits), then Luis agrees `API.md`.
 
 ## Decisions
 

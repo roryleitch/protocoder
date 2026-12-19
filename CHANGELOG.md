@@ -6,6 +6,22 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-19 · Rory · Relay, API contract and deploy guide
+- Wrote the FastAPI relay (per-person writer/board bearer keys, 0-100 validation,
+  latest reading saved to `data/usage.json`, docs hidden in production) with 31 tests,
+  the API contract, a systemd unit and production env template, and reader
+  config/launchd examples. Tested end to end on Rory's Mac with real usage data.
+- Added a deploy guide: relay on the miniserver at `https://protocoder.stellardragon.net`
+  through the existing Cloudflare Tunnel (target `http://localhost:8000`).
+- Files: `companion/API.md`, `companion/relay/`, `companion/reader/reader.example.toml`,
+  `companion/reader/launchd.example.plist`, `memory/rory/guides/deploy-relay-miniserver.md`,
+  `memory/rory/guides/README.md`, `memory/rory/memory.md`
+- Notes for Luis: `companion/API.md` is the contract for your board: poll
+  `GET https://protocoder.stellardragon.net/v1/usage/luis` every 30 s with your board
+  key (Rory will send it privately), times are epoch seconds, show an offline face when
+  `updated_at` is over 20 minutes old. Please say if you want any change before the
+  firmware relies on it.
+
 ### 2026-12-19 · Rory · Usage API plan and the Python reader
 - Planned the usage API in Python and wrote the reader. The reader runs on each Mac,
   reads the Claude Code token from the Keychain, polls `/api/oauth/usage` every

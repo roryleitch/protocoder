@@ -9,4 +9,9 @@ uv_venv_auto = "source"
 run = "uv run pytest"
 
 [tasks.dev]
-run = "uv run fastapi dev relay/main.py"
+description = "Run the relay locally with auto-reload (keys from relay.env)"
+run = "uv run --env-file relay.env fastapi dev src/relay/main.py"
+
+[tasks.keys]
+description = "Print four random keys for relay.env"
+run = "for n in RORY_WRITER RORY_BOARD LUIS_WRITER LUIS_BOARD; do echo \"KEY_$n=$(python -c 'import secrets; print(secrets.token_urlsafe(32))')\"; done"

@@ -1,0 +1,24 @@
+# Copy to /etc/systemd/system/protocoder-relay.service on the miniserver.
+# Assumes the repo is cloned at /opt/protocoder/protocoder by the `protocoder`
+# user and the keys are in /etc/protocoder/relay.env (see the usage API guide).
+[Unit]
+Description=Protocoder usage relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=protocoder
+Group=protocoder
+WorkingDirectory=/opt/protocoder/protocoder/companion/relay
+EnvironmentFile=/etc/protocoder/relay.env
+ExecStart=/opt/protocoder/protocoder/companion/relay/.venv/bin/uvicorn relay.main:app --host 127.0.0.1 --port 8000 --no-access-log
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/protocoder/protocoder/companion/relay/data
+
+[Install]
+WantedBy=multi-user.target

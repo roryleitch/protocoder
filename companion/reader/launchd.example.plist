@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copy to ~/Library/LaunchAgents/net.protocoder.reader.plist and replace
+     YOUR-USERNAME and the repo path. Load with:
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/net.protocoder.reader.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>net.protocoder.reader</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/YOUR-USERNAME/Development/protocoder/companion/reader/.venv/bin/python</string>
+        <string>-m</string>
+        <string>reader</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/YOUR-USERNAME/Development/protocoder/companion/reader</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR-USERNAME/Library/Logs/protocoder-reader.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR-USERNAME/Library/Logs/protocoder-reader.log</string>
+</dict>
+</plist>
