@@ -6,6 +6,21 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-19 · Rory · Usage API plan and the Python reader
+- Planned the usage API in Python and wrote the reader. The reader runs on each Mac,
+  reads the Claude Code token from the Keychain, polls `/api/oauth/usage` every
+  5 minutes (backing off on 429s) and POSTs only the numbers to the relay.
+  Rory pushed the code in `db65299`; this entry records it and the decisions.
+- Rory decided: the relay runs on Rory's home Ubuntu miniserver behind a Cloudflare
+  Tunnel with no Cloudflare Access (per-person bearer keys instead), not on the VPS.
+  Stack: Python 3.15, mise + uv, FastAPI relay, httpx reader, pytest.
+- Files: `companion/` (from `db65299`), `memory/rory/guides/usage-api-plan.md`,
+  `memory/rory/guides/README.md`, `memory/rory/memory.md`, `CLAUDE.md` (layout)
+- Notes for Luis: Phase 3 of the plan defines `companion/API.md`, the JSON
+  your board will poll (`GET /v1/usage/luis`, epoch-second times, offline face
+  after 20 minutes without an update); Rory will send it for you to agree. To run your own
+  reader later you only need Phases 0, 1, 5 and 7 of the guide.
+
 ### 2026-12-18 · Luis · Image converter: .webp in, .c/.h out
 - Replaced `png_to_header.py` with `convert_image.py`: reads .webp/.png/.jpg/.gif,
   converts single files or whole folders, and writes a `.c` (pixel data) plus a
