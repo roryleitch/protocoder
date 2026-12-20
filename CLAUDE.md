@@ -82,7 +82,8 @@ memory/
   rory/            Rory's Claude memory, guides and research
   luis/            Luis's Claude memory, guides and research
 firmware/          Arduino sketch, art PNGs and the image->.c converter (see firmware/README.md)
-companion/         Python usage API: reader/ (runs on each Mac) and relay/ (runs on Rory's miniserver)
+companion/         Python usage API: reader/ (runs on each Mac), relay/ (runs on Rory's miniserver),
+                   API.md (the contract) and board-example/ (Arduino sketch that reads the relay)
 images/            images added by hand (Claude doesn't look in here)
 ```
 

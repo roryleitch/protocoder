@@ -1,6 +1,6 @@
 # Protocoder usage API: plan for writing it in Python
 
-_Written 2026-12-19 for Rory. Snapshot of the live plan doc (https://claude.ai/artifact/83SoRAiLpfpJhGktqvRC9B); the doc may be newer. Phases 0 and 1 are done, and the reader code for Phases 2 and 5 is in `companion/reader/`; the relay (Phase 4 on) is next._
+_Written 2026-12-19 for Rory. Snapshot of the live plan doc (https://claude.ai/artifact/83SoRAiLpfpJhGktqvRC9B); the doc may be newer. Status 2026-12-20: Phases 0-6 are done; the relay is live at `https://protocoder.stellardragon.net`. The exact deploy and launchd commands are in [deploy-relay-miniserver.md](deploy-relay-miniserver.md)._
 
 Your step-by-step route to writing Protocoder’s usage API yourself, in Python: a **reader** on each Mac and a **relay** on your Ubuntu miniserver, published through Cloudflare Tunnel. Each phase has tasks, hints (not finished code), what you’ll learn and a checkpoint to pass before moving on.
 

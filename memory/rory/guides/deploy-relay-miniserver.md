@@ -62,7 +62,7 @@ exit
 
 `mise run keys` prints four `KEY_...=` lines. Save them in your password
 manager: you need them in step 4, your writer key in step 7, and Luis needs
-his two. Don't reuse the local test keys from your Mac's `relay.env`.
+their two. Don't reuse the local test keys from your Mac's `relay.env`.
 
 ## 4. Put the keys on the server
 
