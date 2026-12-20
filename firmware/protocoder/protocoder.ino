@@ -1,30 +1,20 @@
 // Protocoder: first test sketch for the ESP32-2432S028 (Cheap Yellow Display).
 //
-// Shows a short colour test (so we can check the display settings), then one
-// 240x240 full-colour image in the middle of the 320x240 screen.
+// Shows a short colour test (so we can check the display settings), then 13
+// 240x240 full-colour images in the middle of the 320x240 screen every 6 seconds.
 //
 // Board: "ESP32 Dev Module". Library: LovyanGFX. Setup steps: firmware/README.md
 // To show your own picture, regenerate image.c/image.h with firmware/tools/convert_image.py.
 
 #include "display_config.h"
-
-#include "src/images/aaa.h"
-#include "src/images/beg_chibi.h"
-#include "src/images/blep.h"
-#include "src/images/bonk.h"
-#include "src/images/boop.h"
-#include "src/images/contemplate.h"
-#include "src/images/cry_body.h"
-#include "src/images/flop.h"
-#include "src/images/lonely_again.h"
-#include "src/images/math.h"
-#include "src/images/procastinating.h"
-#include "src/images/sad.h"
-#include "src/images/sleep.h"
+#include "src/images/imagearray.h"
 
 #define SHOW_COLOUR_TEST 1   // set to 0 once the colours are right
 
 static LGFX lcd;
+unsigned long lastPoll = 0;
+const unsigned long FAKE_LAP_MS = 120000; // 2min in ms 
+int current_mood = -1; 
 
 void drawColourTest() {
   struct Bar { const char* name; uint8_t r, g, b; };
@@ -62,34 +52,40 @@ void setup() {
 }
 
 void showImage(int image) {
+  if (current_mood == image) {
+    return;
+  }
   lcd.fillScreen(TFT_BLACK);
-  delay(10);
-  struct Sticker { const uint16_t width, height; const uint16_t* pixels; };
-  const Sticker stickers[] = {
-    {aaa_width, aaa_height, aaa_pixels},
-    {beg_chibi_width, beg_chibi_height, beg_chibi_pixels},
-    {blep_width, blep_height, blep_pixels},
-    {bonk_width, bonk_height, bonk_pixels},
-    {boop_width, boop_height, boop_pixels},
-    {contemplate_width, contemplate_height, contemplate_pixels},
-    {cry_body_width, cry_body_height, cry_body_pixels},
-    {flop_width, flop_height, flop_pixels},
-    {lonely_again_width, lonely_again_height, lonely_again_pixels},
-    {math_width, math_height, math_pixels},
-    {procastinating_width, procastinating_height, procastinating_pixels},
-    {sad_width, sad_height, sad_pixels},
-    {sleep_width, sleep_height, sleep_pixels}
-  };
   int x = (lcd.width() - stickers[image].width) / 2;
   int y = (lcd.height() - stickers[image].height) / 2;
   lcd.pushImage(x, y, stickers[image].width, stickers[image].height, stickers[image].pixels);
-
+  current_mood = image;
   Serial.println("Protocoder: image drawn");
-  delay(60000);
+}
+
+int moodFor(float pct) { // selects a mood based on claude usage %
+  if (pct <= 20) {
+    return MOOD_CRY_BODY;
+  } else if (pct <= 50) {
+    return MOOD_CONTEMPLATE;
+  } else if (pct <= 80) {
+    return MOOD_BLEP;
+  } else if (pct > 80) {
+    return MOOD_MATH;
+  } else { // For offline 
+    return MOOD_PROCASTINATING;
+  }
+}
+
+float fakeUsage() { // test for reacting to usage 
+  unsigned long lap_ms = millis() % FAKE_LAP_MS;
+  float pct = (lap_ms * 100) / FAKE_LAP_MS;
+  return pct;
 }
 
 void loop() {
-  for (int i = 0; i < 13; i++) {
-    showImage(i);
-  }
+  if (millis() - lastPoll >= 6000) {
+    lastPoll = millis();
+    showImage(moodFor(fakeUsage()));
+  } 
 }
