@@ -22,10 +22,12 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Currently working on
 
-- The usage API in Python (`companion/`). Done: reader and relay (both tested,
-  end-to-end check on Rory's Mac passed), `API.md`, deploy files.
-  Next: Rory deploys the relay personally with `guides/deploy-relay-miniserver.md`
-  (no SSH access for Claude; Rory does the commits), then Luis agrees `API.md`.
+- The usage API in Python (`companion/`): reader and relay done and tested; the
+  relay is **live at `https://protocoder.stellardragon.net`** (deployed by Rory
+  2026-12-20 with `guides/deploy-relay-miniserver.md`; Claude has no SSH access
+  and Rory usually does the commits).
+- Next: Luis writes the board code from `guides/board-relay-client.md` and
+  `companion/API.md`; mood list and thresholds still to be agreed.
 
 ## Decisions
 
@@ -46,6 +48,9 @@ rather than appending duplicates. Shared project facts belong in
 - 2026-12-19: Usage API stack (Rory took Claude's recommendations): FastAPI +
   uvicorn relay storing a dict in `data/usage.json`, httpx reader, pytest +
   respx, launchd on the Macs, systemd on the miniserver.
+- 2026-12-19: Relay hostname `protocoder.stellardragon.net`; tunnel target
+  `http://localhost:8000`; service `protocoder-relay` runs as user `protocoder`
+  from `/opt/protocoder/protocoder`, keys in `/etc/protocoder/relay.env`.
 - 2026-12-19: Usage endpoint findings: `utilization` is 0-100 (prefer
   `utilization_precise`), `resets_at` is ISO-8601, `five_hour` has
   `resets_at: null` when no window is running.

@@ -6,6 +6,22 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-20 · Rory · Guide and example sketch for reading the relay on the board
+- The relay is live at `https://protocoder.stellardragon.net` (deployed by Rory).
+  Added a guide for the board side and a standalone Arduino example that polls
+  `/v1/usage/{person}` over HTTPS, applies the stale and reset rules from `API.md`,
+  and trusts Cloudflare's possible root CAs (`relay_roots.h`) instead of pinning.
+- Brought Rory's memory up to date (relay live, hostname and server layout, next
+  steps), marked the plan's status, added `board-example/` to the layout in
+  `CLAUDE.md`, and recorded the changelog sync.
+- Files: `memory/rory/guides/board-relay-client.md`, `memory/rory/guides/README.md`,
+  `companion/board-example/relay_client/`, `memory/rory/guides/deploy-relay-miniserver.md`,
+  `memory/rory/guides/usage-api-plan.md`, `memory/rory/memory.md`, `memory/rory/sync.md`, `CLAUDE.md`
+- Notes for Luis: start with `memory/rory/guides/board-relay-client.md`. Copy
+  `secrets.example.h` to `secrets.h` (gitignored) and put in your board key from Rory.
+  The example sketch hasn't been compiled or run on a board yet, so please report
+  anything that needs fixing. Mood thresholds are still to be agreed.
+
 ### 2026-12-19 · Rory · Relay, API contract and deploy guide
 - Wrote the FastAPI relay (per-person writer/board bearer keys, 0-100 validation,
   latest reading saved to `data/usage.json`, docs hidden in production) with 31 tests,
