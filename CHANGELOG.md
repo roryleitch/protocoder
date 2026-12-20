@@ -6,6 +6,11 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-20 · Luis · Catch up on Rory's relay work
+- Read Rory's entries from 2026-12-19 and 2026-12-20 (reader, relay, API contract,
+  board example sketch); recorded the sync.
+- Files: `memory/luis/sync.md`, `CHANGELOG.md`
+
 ### 2026-12-20 · Rory · Guide and example sketch for reading the relay on the board
 - The relay is live at `https://protocoder.stellardragon.net` (deployed by Rory).
   Added a guide for the board side and a standalone Arduino example that polls
