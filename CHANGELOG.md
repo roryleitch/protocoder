@@ -6,6 +6,17 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-20 · Luis · Board reacts to usage from the relay
+- Sketch now polls the relay every 30 s and picks a face from the 5-hour %
+  (placeholder thresholds: ≤20 cry_body, ≤50 contemplate, ≤80 blep, else math;
+  procastinating when stale/offline). Images moved to `src/images/imagearray.h/.cpp`.
+  `USE_FAKE_USAGE` cycles a fake % for testing without the relay.
+- Files: `firmware/protocoder/` (commits `1eb8cfe`, `e53a98a`); this entry moved here from
+  `firmware/protocoder/changelog.md`, and stray `.DS_Store` files removed (now in `.gitignore`).
+- Notes for Rory: your example sketch compiles and runs on my board (Wi-Fi, NTP
+  and TLS fine, 401 with a placeholder key). I need my board key, and let's
+  agree the mood thresholds.
+
 ### 2026-12-20 · Luis · Catch up on Rory's relay work
 - Read Rory's entries from 2026-12-19 and 2026-12-20 (reader, relay, API contract,
   board example sketch); recorded the sync.
