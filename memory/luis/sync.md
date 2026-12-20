@@ -2,5 +2,5 @@
 
 Updated by the after-pull routine in `CLAUDE.md`.
 
-- Last commit read: `076513eba56a751b542d82d2eeeb19cab38f4e2f`
-- Date: 2026-12-18
+- Last commit read: `ef7531111a3bced194066bbc37fdf680ecc2c9a7`
+- Date: 2026-12-20
