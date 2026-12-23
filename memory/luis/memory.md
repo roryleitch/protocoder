@@ -16,11 +16,11 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Currently working on
 
-- Firmware (2026-12-20): sketch polls the relay every 30 s and picks a face
-  from the 5-hour %; gets 401 until Rory sends Luis's board key (`secrets.h`,
-  gitignored). Next: test with the key, set up Luis's own reader
-  (`memory/rory/guides/usage-api-plan.md` Phases 0, 1, 5, 7), agree mood
-  thresholds with Rory.
+- Board and reader (2026-12-23): the board shows a face from Luis's real 5-hour %
+  (200 from the relay). Rory's reader runs on Luis's Mac under launchd
+  (`net.protocoder.reader`, log `~/Library/Logs/protocoder-reader.log`).
+- Next: agree mood thresholds with Rory; Luis commits their local sketch changes
+  (check `secrets.h` isn't included).
 
 ## Decisions
 
