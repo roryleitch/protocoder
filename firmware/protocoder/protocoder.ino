@@ -16,7 +16,7 @@
 #include <ArduinoJson.h>
 #include <time.h>
 
-#define SHOW_COLOUR_TEST 1   // set to 0 once the colours are right
+#define SHOW_COLOUR_TEST 0   // set to 0 once the colours are right
 #define USE_FAKE_USAGE 0 // For testing without the key 
 
 static const char* RELAY_URL = "https://protocoder.stellardragon.net/v1/usage/luis";
