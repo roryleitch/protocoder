@@ -16,8 +16,11 @@ rather than appending duplicates. Shared project facts belong in
 
 ## Currently working on
 
-- Firmware: getting the first image on Luis's CYD (2026-12-18). Sketch in
-  `firmware/protocoder/`; display colour settings not yet confirmed on hardware.
+- Firmware (2026-12-20): sketch polls the relay every 30 s and picks a face
+  from the 5-hour %; gets 401 until Rory sends Luis's board key (`secrets.h`,
+  gitignored). Next: test with the key, set up Luis's own reader
+  (`memory/rory/guides/usage-api-plan.md` Phases 0, 1, 5, 7), agree mood
+  thresholds with Rory.
 
 ## Decisions
 
