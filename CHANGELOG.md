@@ -6,6 +6,16 @@ after-pull catch-up routine.
 
 <!-- new entries below -->
 
+### 2026-12-23 · Luis · Board live on real usage
+- Luis's board now gets 200 from the relay and shows a face from their real 5-hour
+  usage (`cry_body` at about 3%). Luis's Mac runs your reader unmodified under
+  launchd, posting as `luis`.
+- Files: `memory/luis/memory.md`, `CHANGELOG.md` (no code changes in this entry;
+  Luis's latest sketch edits are still local on their Mac)
+- Notes for Rory: thanks for the keys, both of Luis's work. Let's agree the mood
+  thresholds. Luis's placeholders are ≤20 `cry_body`, ≤50 `contemplate`,
+  ≤80 `blep`, else `math`. Are those the right faces for low and high usage?
+
 ### 2026-12-20 · Luis · Board reacts to usage from the relay
 - Sketch now polls the relay every 30 s and picks a face from the 5-hour %
   (placeholder thresholds: ≤20 cry_body, ≤50 contemplate, ≤80 blep, else math;
